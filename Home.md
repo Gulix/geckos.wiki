@@ -8,4 +8,4 @@ This wiki will help you use Geckos.
 
 ## Templates
 
-[Templates](templates) are the heart of geckos. Without them, geckos is useless. They define what the user can define for each card, and how that information is displayed on the generated card.
+[Templates](Templates) are the heart of geckos. Without them, geckos is useless. They define what the user can define for each card, and how that information is displayed on the generated card.
