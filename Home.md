@@ -1,0 +1,11 @@
+# Geckos wiki
+
+Geckos is a card editor, created to help have card for games (miniatures, roleplaying, ...). At first, I was using Magic Set Editor, and made several templates. But some limitations got me to think of my own engine.
+
+Geckos is still in its first steps, so many functions are not implemented, so feel free to express your needs, to report bugs, to question the software through the Issues page.
+
+This wiki will help you use Geckos.
+
+## Templates
+
+[Templates](templates) are the heart of geckos. Without them, geckos is useless. They define what the user can define for each card, and how that information is displayed on the generated card.
