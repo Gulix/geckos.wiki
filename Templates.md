@@ -4,10 +4,48 @@ Template in **Geckos** are the heart of the engine. Without it, no card can be e
 
 ## Template's Overview
 
-A template is a JSON object. It's a way of formatting information so that the engine of **Geckos** understand it. 
+A template is a JSON object. It's a way of formatting information so that the engine of **Geckos** understand it. To create such a file, simply create a text file, with for example the name _myTemplate.json_. Here's the skeleton of the file :
+
+    {
+        "fields": [ ],
+        "canvasFields": [ ], 
+         "canvasBackground": "#FFFFFF",
+         "canvasWidth": 300,
+         "canvasHeight": 495
+     };
 
 ## General Informations
 
+The general informations are data that is outside of the two other sections. You can set the general layout of the card you'll be generating. Those fields are required.
+
+    "canvasBackground": "#CCCCCC",
+    "canvasWidth": 700,
+    "canvasHeight": 495
+
+* **canvasBackground** : defines the background color of the card. Use an hexadecimal color.
+* **canvasWidth** : in pixels, the width of the card
+* **canvasHeight** : in pixels, the height of the card 
+
 ## Editable Fields
+
+The editable fields will appear on the left side of the UI. Those are the files the user will be filling to update the card's data. You can add as many fields as you want in your template. The order in which they are defined in the file will be the one they are displayed. Several types of fields exist, but each have common values :
+
+    "fields": [
+        { "name": "name", "label": "Name :", "default": "Default name", "isNameField": false }
+    ]
+
+This describes a simple text input field. The properties shown are common for all the types of fields.
+
+* **name** : the unique name of the field, to identify it and use its value inside the card (better with no space or special characters)
+* **label** : text that will be used next to the editable field to describe it
+* **default** : default value that will fill the field when a new card is created
+* **isNameField** : is this field the one that describe the card ? If _true_, the value of this field will be used to identify the card in the list. See the [[List of cards|List of cards]].
+
+Each type of fields then have different properties that define how it is displayed, what data can be obtained with it, and so on. Here's the list of available editable fields :
+
+* [[Text input|Templates/Text input]]
+* [[Dropdown List|Templates/Choice input]]
+* [[Checkbox|Templates/Checkbox]]
+* [[Image|Templates/Image input]]
 
 ## The Card / Canvas
