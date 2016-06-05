@@ -16,7 +16,3 @@
 To set a field to the **Dropdown List** type, set the `type` property to `options`. You can the add a new property, name `options`, which is an array. Your options are there.
 
 `option` is the name of the option, which is used to set the `default` value, or to be retrieved through a variable inside the canvas. `text` is the text displayed inside the **Dropdown List**. 
-
-## Using the variable
-
-With each **Text input** field created, a variable is created. To use it in the _canvasFields_, have the value of a property set to the string `$myfieldname`. It will be replaced by the value set in the field.
