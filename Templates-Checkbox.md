@@ -11,6 +11,6 @@ To set a field to the **Checkbox** type, set the `type` property to `checkbox`. 
 
 ## Using the variable
 
-Inside the canvas, some properties are set to a boolean (for example, `visible`). Set such a field to the text value '"?trueornot"` (using your field name), and it will be converted to the boolean value corresponding to the state of the checkbox.
+Inside the canvas, some properties are set to a boolean (for example, `visible`). Set such a field to the text value `"?trueornot"` (using your field name), and it will be converted to the boolean value corresponding to the state of the checkbox.
 
 Useful to hide / show a field on a card.
