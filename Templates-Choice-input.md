@@ -13,6 +13,6 @@
         }
     ]
 
-To set a field to the **Dropdown List** type, set the `type` property to `options`. You can the add a new property, name `options`, which is an array. Your options are there.
+To set a field to the **Dropdown List** type, set the `type` property to `options`. You can then add a new property, name `options`, which is an array. Your options are there.
 
 `option` is the name of the option, which is used to set the `default` value, or to be retrieved through a variable inside the canvas. `text` is the text displayed inside the **Dropdown List**. 
