@@ -3,11 +3,17 @@
 **Dropdown List** fields are useful when an information on the card is a choice to be selected from a list of options. A _Dropdown List_ is created, with the options set in the template. A default choice is selected, and the user can change it to modify the value on the card.
 
     "fields": [
-        { "name": "portray", "label": "Portray", "type": "image"},
+        {
+            "name": "withoptions", "label": "Choose one", "type": "options", "default": "option1",
+            "options" : [
+                { "option" : "option1", "text": "Option 1" },
+                { "option" : "option2", "text": "Option 2" },
+                { "option" : "option3", "text": "Option 3" }
+            ]
+        }
     ]
 
-To set a field to the **Image** type, set the `type` property to `image`. No default value is required.
+To set a field to the **Dropdown List** type, set the `type` property to `options`. You can then add a new property, name `options`, which is an array. Your options are there.
 
-## Using the variable
+`option` is the name of the option, which is used to set the `default` value, or to be retrieved through a variable inside the canvas. `text` is the text displayed inside the **Dropdown List**. 
 
-An image field stores the image as a [Data-Url](https://en.wikipedia.org/wiki/Data_URI_scheme). Inside the canvas, when a property requires an url to an image, you can then instead set it to the variable `$portray`.
