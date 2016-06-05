@@ -51,3 +51,9 @@ Each type of fields then have different properties that define how it is display
 ## The Card / Canvas
 
 The canvas fields are processed through the [FabricsJS](http://fabricjs.com/) engine to be then displayed as a card. You can play with this engine in the [Kitchensink](http://fabricjs.com/kitchensink), and get the associated JSON. Then, copy the _objects_ values into the _canvasFields_ of your template : you get your card !
+
+Each _editable field_ of the card generates a variable, that can be used inside the canvas data. Here's the different types of variables (see each type of field to know the variables associated) :
+
+* [[Text variables|Canvas Text Variables]]
+* [[Boolean variables|Canvas Boolean Variables]]
+* [[Data-Url variables|Canvas Dataurl Variables]]
