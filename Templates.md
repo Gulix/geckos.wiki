@@ -49,3 +49,5 @@ Each type of fields then have different properties that define how it is display
 * [[Image|Templates/Image input]]
 
 ## The Card / Canvas
+
+The canvas fields are processed through the [FabricsJS](http://fabricjs.com/) engine to be then displayed as a card. You can play with this engine in the [Kitchensink](http://fabricjs.com/kitchensink), and get the associated JSON. Then, copy the _objects_ values into the _canvasFields_ of your template : you get your card !
