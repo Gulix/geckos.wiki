@@ -12,4 +12,4 @@ The **lines** property set the number of rows the textarea is displayed with. Th
 
 With each **Multiline Text input** field created, a variable is created. To use it in the _canvasFields_, have the value of a property set to the string `$myfieldname`. It will be replaced by the value set in the field.
 
-A Textbox object is better to host the result of such a variable.
+A [[Textbox|Canvas Field Textbox]] object is better to host the result of such a variable.
