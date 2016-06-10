@@ -47,7 +47,7 @@ Each type of fields then have different properties that define how it is display
 * [[Dropdown List|Templates/Choice input]]
 * [[Checkbox|Templates/Checkbox]]
 * [[Image|Templates/Image input]]
-* [[Image|Templates/Multiline text input]]
+* [[Multiline|Templates/Multiline text input]]
 
 ## The Card / Canvas
 
