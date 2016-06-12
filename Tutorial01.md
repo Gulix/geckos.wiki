@@ -1,3 +1,5 @@
+> This tutorial is a work in progress ...
+
 # Tutorial - A simple template from scratch
 
 Welcome to this first tutorial for Geckos, which will explain, step by step, how to create a simple template. The card that we'll create through this process is a card for the Blood Bowl Starplayers. You can then have your own Star Players cards, or have the classic ones with your minis photos on it.
@@ -71,5 +73,81 @@ We've not added a property to set the **fontSize**. It exists, and is set by def
 
 Our card now displays the name of our Star Player ! If you change it in the left editable field, it changes as well on the card image (as soon as you leave the field). Great ! Let's add some more fields !
 
+![What it should look like](http://tof.canardpc.com/view/b41d1511-19ee-4722-ad4e-6d6e6875c5f8.jpg)
+
 ## Some selection to make
 
+Before considering adding some more **editable fields** to our template, let's complete the card. The different boxes which will contain the editable values have no text to describe them. We will add them by adding some **textbox** elements to the _canvasFields_ section. Those elements will not be linked to a variable, and we could have set them on the background image.
+
+But what if we want to make our template accessible to other languages ? We'll just have to change the value of those fields instead of having to edit the image, and get the new _dataurl_ for the background image. So, **textbox** elements it is !
+
+      { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 38 },
+	  { "type": "textbox", "text": "MOVEMENT", "left": 386, "top": 126, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "STRENGTH", "left": 386, "top": 218, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "AGILITY", "left": 386, "top": 310, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "ARMOR", "left": 386, "top": 402, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "TEAMS", "left": 386, "top": 494, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "SKILLS", "left": 18, "top": 494, "width": 347, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 }
+	],
+
+I've repeated the **$name** field to show you what part of the template I've modified. Don't repeat it. To know where to put those new fields, open up your background image in an image editor, like [Paint.NET](http://www.getpaint.net/index.html), and select the area where you want to put your field. The coordinates of your selection are usually shown on the bottom info bar.
+
+No height is set for the TextBoxes, as they auto-adjust their height, depending on how much text they got.
+
+Now, let's think of our 4 fields for the player's attributes : Movement, Strength, Agility & Armour. We could use a **text input** field, but the user could then put an Agility value of "XX", which is meaningless. We'll opt instead for a [[dropdown menu|Templates-Choice-input]], with only the existing and accepted values proposed.
+
+First, we'll go back to the _fields_ section of the template. We'll add four **options fields**. For each, we define the options that the user will be able to select. Each option has a value and a text. The text is (for now) only used as a way to display the options.
+
+    "fields": [
+      { "name": "name", "label": "Name", "default": "Nobbla" },
+	  { "type": "options", "name": "movement", "label": "Movement", "default": "6", 
+	    "options": [ 
+		  { "option" : "1", "text": "1" },
+		  { "option" : "2", "text": "2" },
+		  { "option" : "3", "text": "3" },
+		  { "option" : "4", "text": "4" },
+		  { "option" : "5", "text": "5" },
+		  { "option" : "6", "text": "6" },
+		  { "option" : "7", "text": "7" },
+		  { "option" : "8", "text": "8" },
+		  { "option" : "9", "text": "9" },
+		  { "option" : "10", "text": "10" }
+	    ]
+	  },
+	  { "type": "options", "name": "strength", "label": "Strength", "default": "3", 
+	    "options": [ 
+	      { "option" : "1", "text": "1" },
+		  { "option" : "2", "text": "2" },
+		  { "option" : "3", "text": "3" },
+		  { "option" : "4", "text": "4" },
+		  { "option" : "5", "text": "5" },
+		  { "option" : "6", "text": "6" },
+		  { "option" : "7", "text": "7" }
+	    ]
+	  },
+	  { "type": "options", "name": "agility", "label": "Agility", "default": "3", 
+	    "options": [ 
+		  { "option" : "1", "text": "1" },
+		  { "option" : "2", "text": "2" },
+		  { "option" : "3", "text": "3" },
+		  { "option" : "4", "text": "4" },
+		  { "option" : "5", "text": "5" }
+	    ]
+	  },
+	  { "type": "options", "name": "armor", "label": "Armor", "default": "8", 
+	    "options": [ 
+		  { "option" : "5", "text": "5" },
+		  { "option" : "6", "text": "6" },
+		  { "option" : "7", "text": "7" },
+		  { "option" : "8", "text": "8" },
+		  { "option" : "9", "text": "9" },
+		  { "option" : "10", "text": "10" }
+	    ]
+      }
+    ],
+
+Edit your template code, and click the **Set** button. Under the previous **Name** field, 4 new fields appears : that's our **options** fields !
+
+![Our new fields](http://tof.canardpc.com/view/e4029eb8-4ecc-4aaf-b053-881f35abc011.jpg)
+
+Now, like we did previously, we'll add four new **Textboxes** in our _canvasFields_ section. Those elements will have a **text** property set with the variables that are generated by our options. Right now, the only variable generated by an option field is the text of the _value_ property.
