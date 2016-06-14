@@ -15,3 +15,7 @@ This wiki will host tutorials describing how to create cards for the Geckos engi
 ## Templates
 
 [Templates](Templates) are the heart of geckos. Without them, geckos is useless. They define what the user can define for each card, and how that information is displayed on the generated card.
+
+This wiki will host the documentation on how to create a template. What properties are available, how a file is built, what can I add to enhance a template ?
+
+If something is missing, feel free to create an [Issue](http://www.github.com/gulix/geckos/issues/new) with the label **Wiki**.
