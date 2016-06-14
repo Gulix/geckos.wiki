@@ -16,7 +16,7 @@ This wiki will host tutorials describing how to create cards for the Geckos engi
 
 Here are some snippets of _template code_ that cover some clever use of the engine, or some frequent questions / needs :
 
-* [[Image from the user in a non-rectangular frame|Hints_Tips#]]
+* [[Image from the user in a non-rectangular frame|Hints-&-Tips#image-from-the-user-in-a-non-rectangular-frame]]
 
 ## Templates
 
