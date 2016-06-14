@@ -12,6 +12,12 @@ This wiki will host tutorials describing how to create cards for the Geckos engi
 
 1. [[Creating a card from scratch|Tutorial01]] (Blood Bowl Star Player card)
 
+### Hints & Tips
+
+Here are some snippets of _template code_ that cover some clever use of the engine, or some frequent questions / needs :
+
+* [[Image from the user in a non-rectangular frame|Hints_Tips#]]
+
 ## Templates
 
 [Templates](Templates) are the heart of geckos. Without them, geckos is useless. They define what the user can define for each card, and how that information is displayed on the generated card.
