@@ -1,0 +1,1 @@
+Feel free to post your questions via [Issues](http://www.github.com/gulix/geckos/issues) if something is unclear or missing in the wiki. Better documentation = Better templates !
