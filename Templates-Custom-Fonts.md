@@ -48,4 +48,10 @@ See for example the [Warhammer Quest - Silver tower](https://github.com/Gulix/ge
 
 ## The FontFamily
 
+The **fontFamily** property is a String that represents the name of the font. It's better with no spaces or funky characters. This name could follow the original one of the font, but it's not mandatory.
 
+It's now the name that your template will use in order to display text with that font. Any **Text**, **Textbox** or similar fields you will use in the Canvas can use that font :
+
+     { "type": "textbox", "left": 0, "top": 0, "width": 100, "text": "$name", "fontFamily": "MyFontFamily" },
+
+That's how you use **Custom fonts** in **Geckos** !
