@@ -53,34 +53,34 @@ Pour obtenir cela, on peut utiliser le [DataUrl Maker](http://dataurl.net/#datau
 
 Copions cette nouvelle section de code à la place de l'ancienne section _canvasFields_. Puis appuyons sur le bouton **Set**, et admirons notre carte être mise à jour.
 
-We now have the background of our card, but we want to be able to edit it. We already have an [[editable field|Templates#editable-fields]] with the _name_ variable. We'll work with it. As this is an [[Input Text Field|Templates-Input-Text]], it generates a variable with the name _$name_.
+Nous avons maintenant le fond de notre carte, mais nous voulons pouvoir éditer notre carte. A notre disposition se trouve déjà un [[champ d'édition|Templates#editable-fields]] pour la variable _name_. Voyons ce que l'on peut en faire. C'est un [[Input Text Field|Templates-Input-Text]] (Champ de texte), qui génère une variable de type _$name_.
 
-Let's add a **textbox** element to the card, between the top stars. Why not a **text** element ? Because the textbox element will allow us more flexibility, with the alignment and the wrapping. Add this code to the _canvasFields_ section, separated from the background image definition with a comma.
+Ajoutons un élément de type **textbox** sur la carte, en haut entre les étoiles. Pourquoi ne pas utiliser utiliser un élément **text**, plus simple ? Parce que l'élément textbox nous permet une utilisation plus flexible, assurant l'alignement et les sauts de ligne automatiques. Ajoutons ce code à la section _canvasFields_ du fichier json, séparé de la définition de l'image de fond par une virgule.
 
     { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center" }
 
-As you can see, it's pretty simple : we add a _textbox_, at the position {91, 11}, with a width of 351 pixels, and a text-alignment centered. This render our card name correctly thanks to the variable **$name**, who gets the value set in the corresponding field. But the text is poorly rendered. The [FabricJS documentation](http://fabricjs.com/docs/fabric.Textbox.html) lists many properties for the textbox item.
+Cela reste assez simple : on ajoute une _textbox_, à la position {91, 11}, avec une largeur de 351 pixels, et un alignement du texte centré. Grâce à la variable **$name**, notre carte affiche correctement le nom de notre champion. Cette variable récupère sa valeur dans le champ de saisie associé. Seulement, l'affichage du texte laisse un peu à désirer. La [documentation de FabricJS](http://fabricjs.com/docs/fabric.Textbox.html) liste de nombreuses propriétés pour les objets de type textbox. Ajoutons-en quelques-unes.
 
     { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700 }
 
-We've just added three properties : 
+Nous avons utilisé trois propriétés : 
 
-* **fill** sets the color of the text. It accepts any color in the form of a RGB hexadecimal value.
-* **fontFamily** indicates which font will be used. It looks on the user font, so make sure it's a common font (or [wait for it ...](https://github.com/Gulix/geckos/issues/28)).
-* **fontWeight** can accept numeric values (400, 600, 800, ...) or text values ("bold", "normal", ...). It defines the boldness of the text.
+* **fill** indique la couleur utilisée pour le texte. On utilise une chaîne représentant la couleur en hexadécimal.
+* **fontFamily** indique la police utilisée. Geckos va chercher parmi les polices de l'utilisateur, alors utilisons des polices communes (ou utilisons des [[polices personnalisées|Templates-Custom-Fonts]]).
+* **fontWeight** définit l'épaisseur du texte. On peut y utiliser des valeurs numériques (400, 600, 800, ...) ou des chaînes de caractères ("bold", "normal", ...). "bold" passe le texte en gras.
 
-We've not added a property to set the **fontSize**. It exists, and is set by default to 40 (see [FabricJS doc](http://fabricjs.com/docs/fabric.Textbox.html#fontSize)), and this size is well suited for our needs. But let's set it to 38 to see it in effect. Our whole _canvasFields_ section now looks like this (I've reduced the DataUrl for the code to be easier to read, consider to restore it if you're testing it) :
+Nous n'avons pas utilisé la propriété **fontSize** pour définir la taille de notre texte. Elle existe pourtant, et possède une valeur par défaut de 40 (voir la [documentation de FabricJS](http://fabricjs.com/docs/fabric.Textbox.html#fontSize)), et cette taille convient à nos besoins. Utilisons-la quand même et plaçons la taille à 38. Notre section _canvasFields_ ressemble maintenant à ça (la DataUrl a été réduite pour faciliter la lecture) :
 
     "canvasFields": [
       { "type": "image", "width": 536, "height":750, "src": ""data:image/png;base64,iVB...." },
       { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 38 }
     ],
 
-Our card now displays the name of our Star Player ! If you change it in the left editable field, it changes as well on the card image (as soon as you leave the field). Great ! Let's add some more fields !
+Notre carte affiche maintenant le nom de notre Champion ! En le modifiant dans le champ de saisie, cela modifie également l'image (dès la sortie du champ de saisie). Parfait ! Ajoutons d'autres champs !
 
-![What it should look like](http://tof.canardpc.com/view/b41d1511-19ee-4722-ad4e-6d6e6875c5f8.jpg)
+![Ca devrait ressembler à ça](http://tof.canardpc.com/view/b41d1511-19ee-4722-ad4e-6d6e6875c5f8.jpg)
 
-## Some selection to make
+## Une histoire de sélection
 
 Before considering adding some more **editable fields** to our template, let's complete the card. The different boxes which will contain the editable values have no text to describe them. We will add them by adding some **textbox** elements to the _canvasFields_ section. Those elements will not be linked to a variable, and we could have set them on the background image.
 
