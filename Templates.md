@@ -9,6 +9,7 @@ A template is a JSON object. It's a way of formatting information so that the en
     {
         "fields": [ ],
         "canvasFields": [ ], 
+        "fonts" : [ ],
         "canvasBackground": "#FFFFFF",
         "canvasWidth": 300,
         "canvasHeight": 495
@@ -25,6 +26,14 @@ The general informations are data that is outside of the two other sections. You
 * **canvasBackground** : defines the background color of the card. Use an hexadecimal color.
 * **canvasWidth** : in pixels, the width of the card
 * **canvasHeight** : in pixels, the height of the card 
+
+## Custom Fonts
+
+The **fonts** element in the template is optional. Any template will work even if it's missing. 
+
+If you need specific font inside your template, that you're not sure the users will have them installed on their computer, then it's a good idea to use this part of the template.
+
+See [[Templates-Custom-Fonts]] for an explanation on how to add a font to your template.
 
 ## Editable Fields
 
