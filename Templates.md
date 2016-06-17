@@ -33,7 +33,7 @@ The **fonts** element in the template is optional. Any template will work even i
 
 If you need specific font inside your template, that you're not sure the users will have them installed on their computer, then it's a good idea to use this part of the template.
 
-See [[Templates-Custom-Fonts]] for an explanation on how to add a font to your template.
+See [[Custom Fonts|Templates-Custom-Fonts]] for an explanation on how to add a font to your template.
 
 ## Editable Fields
 
