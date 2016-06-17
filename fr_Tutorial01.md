@@ -31,27 +31,27 @@ C'est notre point de départ. Intégrons ce template dans Geckos. Pour cela, ouv
 
 Retournons à la section **Cards**, et sélectionnons la carte existante. Elle a été mise à jour, mais son ancien nom est resté. Parce que le template par défaut et celui que nous avons créé partagent un champ au nom identique, _name_, les valeurs sont transmises. Créons une nouvelle carte (bouton _Add_) : Nobbla apparaît dans la liste ! Ce nom est la valeur par défaut pour notre champ _name_.
 
-## A Background and a Name
+## Un Fond et un Nom
 
-Right now, our card is a big red rectangle. That's because our _canvasFields_ section is empty. Using FabricJS (and its [kitchensink](http://fabricjs.com/kitchensink)), we could build the items of the card : stars, boxes, ... But that will be for another card and another tutorial.
+Pour l'instant, notre carte n'est qu'un rectangle rouge. C'est parce que notre tableau _canvasFields_ est vide. En utilisant FabricJS (et son [kitchensink](http://fabricjs.com/kitchensink)), nous pourrions construire les éléments de la carte : étoiles, cadres, ... Mais ce sera l'objet d'un autre tutorial, pour une autre carte.
 
-Instead, I've got a card background set in a png file. We'll set it as background for our card. Here's [the image file](http://tof.canardpc.com/view/2346e727-216f-4841-bff4-8041db9d94e2.jpg) we'll use. 
+Nous nous contenterons ici d'un fichier png pour le fond de la carte. Voici [le fichier image](http://tof.canardpc.com/view/2346e727-216f-4841-bff4-8041db9d94e2.jpg) que nous utiliserons. 
 
-As the file is hosted on a web server, we could use its url to use it, and get this image field to add to the canvas (the canvas is where the card is drawn) : 
+Le fichier étant hébergé sur un serveur web, nous pouvons utiliser son url, et ainsi placer l'image dans le canvas (le canvas est la zone dans laquelle la carte sera dessinée) : 
 
     "canvasFields": [
       { "type": "image", "width": 536, "height":750, "src": "http://tof.canardpc.com/view/2346e727-216f-4841-bff4-8041db9d94e2.jpg" }
     ],
 
-That'll work, but what if the webserver is down ? Or if the image on the server is deleted ? Then, our template becomes useless. And that's not good. But there is a way to _embed_ images into template. It's called [DataUrl](https://en.wikipedia.org/wiki/Data_URI_scheme). The goal here is to _translate_ a file into a string, that the browser will be able to _untranslate_, getting back the original file.
+Cela fonctionne, mais que se passe-t-il si le serveur est inaccessible ? Ou si l'image est retirée du serveur ? Et bien notre template devient inutile. Et ce n'est pas ce que l'on veut. Mais il existe un moyen d'inclure des images dans un template. On appelle cela les [DataUrl](https://en.wikipedia.org/wiki/Data_URI_scheme). Il s'agit de _traduire_ un fichier en une chaîne de caractères, que le navigateur pourra ensuite _détraduire_, récupérant ainsi le fichier original.
 
-To achieve this, you can use the [DataUrl Maker](http://dataurl.net/#dataurlmaker) and drop your file on it to get your DataUrl. The string you'll get will replace the url of the file. It will increase the size of your template greatly, but your template will be self-contained : 
+Pour obtenir cela, on peut utiliser le [DataUrl Maker](http://dataurl.net/#dataurlmaker), et déplacer notre fichier image dans le cadre prévu pour récupérer ensuite notre DataUrl. La chaîne obtenue remplace l'url de notre fichier. Cela va augmenter la taille de notre template en conséquence, mais notre template n'aura pas de dépendance externe : 
 
     "canvasFields": [
-      { "type": "image", "width": 536, "height":750, "src": "data:image/png;base64,iVBO8BkMNUKmyqQh8AAAAASUVORK5CYII=" }
+      { "type": "image", "width": 536, "height":750, "src": "data:image/png;base64,iVBORw0KGgoA5CYII=" }
     ],
 
-Paste this new code section in place of the old _canvasFields_ section. Then  press the **Set** button, and watch your card being updated.
+Copions cette nouvelle section de code à la place de l'ancienne section _canvasFields_. Puis appuyons sur le bouton **Set**, et admirons notre carte être mise à jour.
 
 We now have the background of our card, but we want to be able to edit it. We already have an [[editable field|Templates#editable-fields]] with the _name_ variable. We'll work with it. As this is an [[Input Text Field|Templates-Input-Text]], it generates a variable with the name _$name_.
 
