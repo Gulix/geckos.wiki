@@ -10,7 +10,9 @@ Welcome to this first tutorial for Geckos, which will explain, step by step, how
 
 ## A Blank Template
 
-Let's start with a "blank" template. Some fields are required, so we define the card's size, the background, and one field that we'll use to set the name of our Star Players :
+Let's start with a "blank" template. We need a simple text file, that will be filled with a json object. Just call it `myTemplate.json`, and open it (with atom.io, notepad++ or another text editor of your choice). 
+
+Some fields are required, so we define the card's size, the background, and one field that we'll use to set the name of our Star Players :
 
     {
       "fields": [
