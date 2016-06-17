@@ -65,7 +65,7 @@ As you can see, it's pretty simple : we add a _textbox_, at the position {91, 11
 We've just added three properties : 
 
 * **fill** sets the color of the text. It accepts any color in the form of a RGB hexadecimal value.
-* **fontFamily** indicates which font will be used. It looks on the user font, so make sure it's a common font (or [wait for it ...](https://github.com/Gulix/geckos/issues/28)).
+* **fontFamily** indicates which font will be used. It looks on the user font, so make sure it's a common font (or [[use a Custom Font|Templates-Custom-Fonts]]).
 * **fontWeight** can accept numeric values (400, 600, 800, ...) or text values ("bold", "normal", ...). It defines the boldness of the text.
 
 We've not added a property to set the **fontSize**. It exists, and is set by default to 40 (see [FabricJS doc](http://fabricjs.com/docs/fabric.Textbox.html#fontSize)), and this size is well suited for our needs. But let's set it to 38 to see it in effect. Our whole _canvasFields_ section now looks like this (I've reduced the DataUrl for the code to be easier to read, consider to restore it if you're testing it) :
