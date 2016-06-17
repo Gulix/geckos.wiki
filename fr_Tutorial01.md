@@ -1,0 +1,297 @@
+
+> **Difficultés à prévoir** - En suivant ce tutorial, il se peut que les modifications de votre template ne soient pas mises à jour. Commencez par vérifier l'intégrité de votre code Json avec un outil comme [Json Validator](http://jsonlint.com/). Vous avez peut-être oublié une virgule, une accolade, ... ? Cet outil vous aidera à l'identifier. 
+
+> Il se peut aussi que le logiciel en lui-même ne fonctionne pas correctement. Rappelez-vous qu'il s'agit toujours d'une version alpha. Créez une [nouvelle Issue](https://github.com/Gulix/geckos/issues/new) et décrivez votre problème, avec le nom et la version de votre navigateur, le contenu de votre console Javascript (si vous savez comment l'obtenir), et le code de votre template.
+
+# Tutoriel - Une carte en partant de zéro
+
+Bienvenue dans ce premier tutoriel pour Geckos, qui expliquera, étape par étape, comment créer un template basique. The card that we'll create through this process is a card for the Blood Bowl Starplayers. You can then have your own Star Players cards, or have the classic ones with your minis photos on it.
+
+![Nobbla, Classic Chainsaw Player](http://tof.canardpc.com/view/225f309b-1b09-4a4d-94cb-00305317cc9a.jpg "Nobbla, Classic Chainsaw Player")
+
+## A Blank Template
+
+Let's start with a "blank" template. Some fields are required, so we define the card's size, the background, and one field that we'll use to set the name of our Star Players :
+
+    {
+      "fields": [
+        { "name": "name", "label": "Name", "default": "Nobbla " }
+      ],
+      "canvasFields": [
+        
+      ],
+      "canvasBackground": "#FF0000",
+      "canvasWidth": 536,
+      "canvasHeight": 750
+    }
+	
+So, this is our starting point. Let's put that template in the Geckos. Open up the [demo page](http://gulix.github.io/geckos), display the **Templates** pane, and paste the above code in the template area. Click the _Set_ button to validate the changes.
+
+Go back to the **Cards** pane, and select the existing card. It's been updated but its old name has been kept. Because the default template and the one you created share the same field : _name_. Finally, _Create_ a new one. Nobbla is there in the list ! It's the default value we set in the field _name_ for our template.
+
+## A Background and a Name
+
+Right now, our card is a big red rectangle. That's because our _canvasFields_ section is empty. Using FabricJS (and its [kitchensink](http://fabricjs.com/kitchensink)), we could build the items of the card : stars, boxes, ... But that will be for another card and another tutorial.
+
+Instead, I've got a card background set in a png file. We'll set it as background for our card. Here's [the image file](http://tof.canardpc.com/view/2346e727-216f-4841-bff4-8041db9d94e2.jpg) we'll use. 
+
+As the file is hosted on a web server, we could use its url to use it, and get this image field to add to the canvas (the canvas is where the card is drawn) : 
+
+    "canvasFields": [
+      { "type": "image", "width": 536, "height":750, "src": "http://tof.canardpc.com/view/2346e727-216f-4841-bff4-8041db9d94e2.jpg" }
+    ],
+
+That'll work, but what if the webserver is down ? Or if the image on the server is deleted ? Then, our template becomes useless. And that's not good. But there is a way to _embed_ images into template. It's called [DataUrl](https://en.wikipedia.org/wiki/Data_URI_scheme). The goal here is to _translate_ a file into a string, that the browser will be able to _untranslate_, getting back the original file.
+
+To achieve this, you can use the [DataUrl Maker](http://dataurl.net/#dataurlmaker) and drop your file on it to get your DataUrl. The string you'll get will replace the url of the file. It will increase the size of your template greatly, but your template will be self-contained : 
+
+    "canvasFields": [
+      { "type": "image", "width": 536, "height":750, "src": "data:image/png;base64,iVBO8BkMNUKmyqQh8AAAAASUVORK5CYII=" }
+    ],
+
+Paste this new code section in place of the old _canvasFields_ section. Then  press the **Set** button, and watch your card being updated.
+
+We now have the background of our card, but we want to be able to edit it. We already have an [[editable field|Templates#editable-fields]] with the _name_ variable. We'll work with it. As this is an [[Input Text Field|Templates-Input-Text]], it generates a variable with the name _$name_.
+
+Let's add a **textbox** element to the card, between the top stars. Why not a **text** element ? Because the textbox element will allow us more flexibility, with the alignment and the wrapping. Add this code to the _canvasFields_ section, separated from the background image definition with a comma.
+
+    { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center" }
+
+As you can see, it's pretty simple : we add a _textbox_, at the position {91, 11}, with a width of 351 pixels, and a text-alignment centered. This render our card name correctly thanks to the variable **$name**, who gets the value set in the corresponding field. But the text is poorly rendered. The [FabricJS documentation](http://fabricjs.com/docs/fabric.Textbox.html) lists many properties for the textbox item.
+
+    { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700 }
+
+We've just added three properties : 
+
+* **fill** sets the color of the text. It accepts any color in the form of a RGB hexadecimal value.
+* **fontFamily** indicates which font will be used. It looks on the user font, so make sure it's a common font (or [wait for it ...](https://github.com/Gulix/geckos/issues/28)).
+* **fontWeight** can accept numeric values (400, 600, 800, ...) or text values ("bold", "normal", ...). It defines the boldness of the text.
+
+We've not added a property to set the **fontSize**. It exists, and is set by default to 40 (see [FabricJS doc](http://fabricjs.com/docs/fabric.Textbox.html#fontSize)), and this size is well suited for our needs. But let's set it to 38 to see it in effect. Our whole _canvasFields_ section now looks like this (I've reduced the DataUrl for the code to be easier to read, consider to restore it if you're testing it) :
+
+    "canvasFields": [
+      { "type": "image", "width": 536, "height":750, "src": ""data:image/png;base64,iVB...." },
+      { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 38 }
+    ],
+
+Our card now displays the name of our Star Player ! If you change it in the left editable field, it changes as well on the card image (as soon as you leave the field). Great ! Let's add some more fields !
+
+![What it should look like](http://tof.canardpc.com/view/b41d1511-19ee-4722-ad4e-6d6e6875c5f8.jpg)
+
+## Some selection to make
+
+Before considering adding some more **editable fields** to our template, let's complete the card. The different boxes which will contain the editable values have no text to describe them. We will add them by adding some **textbox** elements to the _canvasFields_ section. Those elements will not be linked to a variable, and we could have set them on the background image.
+
+But what if we want to make our template accessible to other languages ? We'll just have to change the value of those fields instead of having to edit the image, and get the new _dataurl_ for the background image. So, **textbox** elements it is !
+
+      { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 38 },
+	  { "type": "textbox", "text": "MOVEMENT", "left": 386, "top": 126, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "STRENGTH", "left": 386, "top": 218, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "AGILITY", "left": 386, "top": 310, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "ARMOUR", "left": 386, "top": 402, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "TEAMS", "left": 386, "top": 494, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "SKILLS", "left": 18, "top": 494, "width": 347, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 }
+	],
+
+I've repeated the **$name** field to show you what part of the template I've modified. Don't repeat it. To know where to put those new fields, open up your background image in an image editor, like [Paint.NET](http://www.getpaint.net/index.html), and select the area where you want to put your field. The coordinates of your selection are usually shown on the bottom info bar.
+
+No height is set for the TextBoxes, as they auto-adjust their height, depending on how much text they got.
+
+Now, let's think of our 4 fields for the player's attributes : Movement, Strength, Agility & Armour. We could use a **text input** field, but the user could then put an Agility value of "XX", which is meaningless. We'll opt instead for a [[dropdown menu|Templates-Choice-input]], with only the existing and accepted values proposed.
+
+First, we'll go back to the _fields_ section of the template. We'll add four **options fields**. For each, we define the options that the user will be able to select. Each option has a value and a text. The text is (for now) only used as a way to display the options.
+
+    "fields": [
+      { "name": "name", "label": "Name", "default": "Nobbla" },
+	  { "type": "options", "name": "movement", "label": "Movement", "default": "6", 
+	    "options": [ 
+		  { "option" : "1", "text": "1" },
+		  { "option" : "2", "text": "2" },
+		  { "option" : "3", "text": "3" },
+		  { "option" : "4", "text": "4" },
+		  { "option" : "5", "text": "5" },
+		  { "option" : "6", "text": "6" },
+		  { "option" : "7", "text": "7" },
+		  { "option" : "8", "text": "8" },
+		  { "option" : "9", "text": "9" },
+		  { "option" : "10", "text": "10" }
+	    ]
+	  },
+	  { "type": "options", "name": "strength", "label": "Strength", "default": "3", 
+	    "options": [ 
+	      { "option" : "1", "text": "1" },
+		  { "option" : "2", "text": "2" },
+		  { "option" : "3", "text": "3" },
+		  { "option" : "4", "text": "4" },
+		  { "option" : "5", "text": "5" },
+		  { "option" : "6", "text": "6" },
+		  { "option" : "7", "text": "7" }
+	    ]
+	  },
+	  { "type": "options", "name": "agility", "label": "Agility", "default": "3", 
+	    "options": [ 
+		  { "option" : "1", "text": "1" },
+		  { "option" : "2", "text": "2" },
+		  { "option" : "3", "text": "3" },
+		  { "option" : "4", "text": "4" },
+		  { "option" : "5", "text": "5" }
+	    ]
+	  },
+	  { "type": "options", "name": "armour", "label": "Armour", "default": "8", 
+	    "options": [ 
+		  { "option" : "5", "text": "5" },
+		  { "option" : "6", "text": "6" },
+		  { "option" : "7", "text": "7" },
+		  { "option" : "8", "text": "8" },
+		  { "option" : "9", "text": "9" },
+		  { "option" : "10", "text": "10" }
+	    ]
+      }
+    ],
+
+Edit your template code, and click the **Set** button. Under the previous **Name** field, 4 new fields appears : that's our **options** fields !
+
+![Our new fields](http://tof.canardpc.com/view/e4029eb8-4ecc-4aaf-b053-881f35abc011.jpg)
+
+Now, like we did previously, we'll add four new **Textboxes** in our _canvasFields_ section. Those elements will have a **text** property set with the variables that are generated by our options. Right now, the only variable generated by an option field is the text of the _value_ property.
+
+So, we add four new fields for our canvas, linked to our four new variables. We use again **textboxes**, with an adjustment of the color and the size. Here is the added code, the first line being one already existing for you to know where to paste this code :
+
+    { "type": "textbox", "text": "SKILLS", "left": 18, "top": 494, "width": 347, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	{ "type": "textbox", "text": "$movement", "left": 389, "top": 160, "width": 124, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 36 },
+	{ "type": "textbox", "text": "$strength", "left": 389, "top": 252, "width": 124, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 36 },
+	{ "type": "textbox", "text": "$agility", "left": 389, "top": 344, "width": 124, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 36 },
+	{ "type": "textbox", "text": "$armour", "left": 389, "top": 436, "width": 124, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 36 }
+
+We've now got an editable card, but some fields are still missing. Let's illustrate our card !
+
+## Mug Shot
+
+Our Star Player need a photo to be correctly identified. For this purpose, we'll use an [[Image field|Templates-Image-Input]]. This type of field allows the user to load an image for each card. 
+
+Right now, the Image input is pretty basic. But it's [planned to evolve](https://github.com/Gulix/geckos/issues/37). For the moment, the user has to ensure his image file corresponds, in ratio, to the image frame on the card.
+
+To add the **Image input** field, just add this line to the _fields_ part of the template :
+
+    { "type": "image", "name": "portray", "label": "Portray" }
+
+This field will generate a **$portray** variable, which will contain the image field in the form of a dataurl (remember ?). Just what we need to add a field image to our canvas :
+
+    { "type": "image", "left": 15, "top": 124, "width": 354, "height":352, "src": "$portray" }
+
+**Set** the template to update your modifications, and a new field appears.
+
+![Select your image file](http://tof.canardpc.com/view/56b51016-9fa4-4e65-bf31-80739de3dc64.jpg)
+
+Load your image and see it on the card :
+
+![Nobbla in person !](http://tof.canardpc.com/view/d96f2df9-965f-442f-a7bd-829a6cbd7677.jpg)
+
+## Skills to complete the card
+
+Three fields are still missing. Let's start with the easier one.
+
+Each Star Player requires a certain amount of Gold Pieces to be recruited. Let's add an input field that will appear in the bottom of the card. The editable field :
+
+    { "name": "cost", "label": "Cost", "default": "80.000 GP" }
+
+And the canvas field :
+
+    { "type": "textbox", "text": "$cost", "left": 18, "top": 684, "width": 504, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 40, "fontStyle": "italic" }
+
+The new thing here is the use of the **fontStyle** property in the canvas field. It sets the text to italic.
+
+The next input field will be a new one : the  [[Multiline Text Input|Templates-Multiline-text-input]] field. It works like the classic **Text input** field, but allows the user to add line-breaks. We'll add two fields :
+
+    { "name": "skills", "label": "Skills", "default": "", "type": "multiline" },
+    { "name": "teams", "label": "Teams", "default": "All", "type": "multiline" }
+
+We now add two more **textboxes** that will be linked to these two fields :
+
+    { "type": "textbox", "text": "$skills", "left": 20, "top": 524, "width": 342, "textAlign": "left", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 500, "fontSize": 28 },
+    { "type": "textbox", "text": "$teams", "left": 388, "top": 524, "width": 128, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 600, "fontSize": 22 }
+
+Those fields use an automatic wrapping method : lines that are too long are broken to be displayed on several lines.
+
+## That's it ?
+
+For this tutorial, yes, that's it. You know have a functional template that allows you to get Star Player cards. Of course, with the help of this tutorial, I encourage you to create your own template for your own needs. I will soon open a place to share the templates, and the demo page will host various templates (when [this issue](https://github.com/Gulix/geckos/issues/30) is completed).
+
+If you have any trouble with this tutorial or the software, feel free to ask me for help, via the creation of an [Issue](https://github.com/Gulix/geckos/issues/new), or via a message on a forum in which I'll participate.
+
+## Full code of the template
+
+    {
+      "fields": [
+        { "name": "name", "label": "Name", "default": "Nobbla" },
+        { "type": "options", "name": "movement", "label": "Movement", "default": "6", 
+          "options": [ 
+            { "option" : "1", "text": "1" },
+            { "option" : "2", "text": "2" },
+            { "option" : "3", "text": "3" },
+            { "option" : "4", "text": "4" },
+            { "option" : "5", "text": "5" },
+            { "option" : "6", "text": "6" },
+            { "option" : "7", "text": "7" },
+            { "option" : "8", "text": "8" },
+            { "option" : "9", "text": "9" },
+            { "option" : "10", "text": "10" }
+          ]
+        },
+        { "type": "options", "name": "strength", "label": "Strength", "default": "3", 
+          "options": [ 
+            { "option" : "1", "text": "1" },
+            { "option" : "2", "text": "2" },
+            { "option" : "3", "text": "3" },
+            { "option" : "4", "text": "4" },
+            { "option" : "5", "text": "5" },
+            { "option" : "6", "text": "6" },
+            { "option" : "7", "text": "7" }
+          ]
+        },
+        { "type": "options", "name": "agility", "label": "Agility", "default": "3", 
+          "options": [ 
+            { "option" : "1", "text": "1" },
+            { "option" : "2", "text": "2" },
+            { "option" : "3", "text": "3" },
+            { "option" : "4", "text": "4" },
+            { "option" : "5", "text": "5" }
+          ]
+        },
+        { "type": "options", "name": "armour", "label": "Armour", "default": "8", 
+          "options": [ 
+            { "option" : "5", "text": "5" },
+            { "option" : "6", "text": "6" },
+            { "option" : "7", "text": "7" },
+            { "option" : "8", "text": "8" },
+            { "option" : "9", "text": "9" },
+            { "option" : "10", "text": "10" }
+          ]
+        },
+        { "type": "image", "name": "portray", "label": "Portray" },
+        { "name": "cost", "label": "Cost", "default": "80.000 GP" },
+        { "name": "skills", "label": "Skills", "default": "", "type": "multiline" },
+        { "name": "teams", "label": "Teams", "default": "All", "type": "multiline" }
+      ],
+      "canvasFields": [
+        { "type": "image", "width": 536, "height":750, "src": "data:image/png;base64,iVBORw0KGgoAASUVORK5CYII=" },
+        { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 38 },
+        { "type": "textbox", "text": "MOVEMENT", "left": 386, "top": 126, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+        { "type": "textbox", "text": "STRENGTH", "left": 386, "top": 218, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+        { "type": "textbox", "text": "AGILITY", "left": 386, "top": 310, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+        { "type": "textbox", "text": "ARMOUR", "left": 386, "top": 402, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+        { "type": "textbox", "text": "TEAMS", "left": 386, "top": 494, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+        { "type": "textbox", "text": "SKILLS", "left": 18, "top": 494, "width": 347, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+        { "type": "textbox", "text": "$movement", "left": 389, "top": 160, "width": 124, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 36 },
+        { "type": "textbox", "text": "$strength", "left": 389, "top": 252, "width": 124, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 36 },
+        { "type": "textbox", "text": "$agility", "left": 389, "top": 344, "width": 124, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 36 },
+        { "type": "textbox", "text": "$armour", "left": 389, "top": 436, "width": 124, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 36 },
+        { "type": "image", "left": 15, "top": 124, "width": 354, "height":352, "src": "$portray" }, 
+        { "type": "textbox", "text": "$cost", "left": 18, "top": 684, "width": 504, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 40, "fontStyle": "italic" },
+        { "type": "textbox", "text": "$skills", "left": 20, "top": 524, "width": 342, "textAlign": "left", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 500, "fontSize": 28 },
+        { "type": "textbox", "text": "$teams", "left": 388, "top": 524, "width": 128, "textAlign": "center", "fill": "#000000", "fontFamily": "Arial", "fontWeight": 600, "fontSize": 22 }
+      ],
+      "canvasBackground": "#FF0000",
+      "canvasWidth": 536,
+      "canvasHeight": 750
+    }
