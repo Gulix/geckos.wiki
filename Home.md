@@ -1,3 +1,5 @@
+Une [[version française|fr_Home]] est disponible !
+
 # Geckos wiki
 
 Geckos is a card editor, created to help have card for games (miniatures, roleplaying, ...). At first, I was using Magic Set Editor, and made several templates. But some limitations got me to think of my own engine.
