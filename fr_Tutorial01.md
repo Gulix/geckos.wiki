@@ -1,21 +1,23 @@
 
-> **Difficultés à prévoir** - En suivant ce tutorial, il se peut que les modifications de votre template ne soient pas mises à jour. Commencez par vérifier l'intégrité de votre code Json avec un outil comme [Json Validator](http://jsonlint.com/). Vous avez peut-être oublié une virgule, une accolade, ... ? Cet outil vous aidera à l'identifier. 
+> **En cas d'erreur** - En suivant ce tutorial, il se peut que les modifications de votre template ne soient pas mises à jour. Commencez par vérifier l'intégrité de votre code Json avec un outil comme [Json Validator](http://jsonlint.com/). Vous avez peut-être oublié une virgule, une accolade, ... ? Cet outil vous aidera à l'identifier. 
 
 > Il se peut aussi que le logiciel en lui-même ne fonctionne pas correctement. Rappelez-vous qu'il s'agit toujours d'une version alpha. Créez une [nouvelle Issue](https://github.com/Gulix/geckos/issues/new) et décrivez votre problème, avec le nom et la version de votre navigateur, le contenu de votre console Javascript (si vous savez comment l'obtenir), et le code de votre template.
 
 # Tutoriel - Une carte en partant de zéro
 
-Bienvenue dans ce premier tutoriel pour Geckos, qui expliquera, étape par étape, comment créer un template basique. The card that we'll create through this process is a card for the Blood Bowl Starplayers. You can then have your own Star Players cards, or have the classic ones with your minis photos on it.
+Bienvenue dans ce premier tutoriel pour Geckos, qui expliquera, étape par étape, comment créer un template basique. Nous allons créer ensemble une carte de champion pour le jeu Blood Bowl. Ainsi vous pourrez avoir des cartes de vos propres champions, ou des champions existants mais avec les photos de vos figurines.
 
 ![Nobbla, Classic Chainsaw Player](http://tof.canardpc.com/view/225f309b-1b09-4a4d-94cb-00305317cc9a.jpg "Nobbla, Classic Chainsaw Player")
 
-## A Blank Template
+## Un Template vierge
 
-Let's start with a "blank" template. Some fields are required, so we define the card's size, the background, and one field that we'll use to set the name of our Star Players :
+Commençons avec un template vierge. Pour cela, créons un simple fichier texte, qui contiendra notre objet Json support du template. Appelons le `monTemplate.json`, et ouvrons-le (avec atom.io, notepad++ ou avec votre éditeur de texte préféré). 
+
+Certains champs sont requis pour un template, ajoutons donc la taille de la carte, la couleur de fond et un champ que nous utiliserons pour définir le nom de nos Champions :
 
     {
       "fields": [
-        { "name": "name", "label": "Name", "default": "Nobbla " }
+        { "name": "name", "label": "Nom", "default": "Nobbla " }
       ],
       "canvasFields": [
         
@@ -25,9 +27,9 @@ Let's start with a "blank" template. Some fields are required, so we define the 
       "canvasHeight": 750
     }
 	
-So, this is our starting point. Let's put that template in the Geckos. Open up the [demo page](http://gulix.github.io/geckos), display the **Templates** pane, and paste the above code in the template area. Click the _Set_ button to validate the changes.
+C'est notre point de départ. Intégrons ce template dans Geckos. Pour cela, ouvrons la [page de démo](http://gulix.github.io/geckos), affichons la section **Templates**, et copions le code ci-dessus dans la zone du template. Pour valider les modifications, cliquons sur le bouton _Set_.
 
-Go back to the **Cards** pane, and select the existing card. It's been updated but its old name has been kept. Because the default template and the one you created share the same field : _name_. Finally, _Create_ a new one. Nobbla is there in the list ! It's the default value we set in the field _name_ for our template.
+Retournons à la section **Cards**, et sélectionnons la carte existante. Elle a été mise à jour, mais son ancien nom est resté. Parce que le template par défaut et celui que nous avons créé partagent un champ au nom identique, _name_, les valeurs sont transmises. Créons une nouvelle carte (bouton _Add_) : Nobbla apparaît dans la liste ! Ce nom est la valeur par défaut pour notre champ _name_.
 
 ## A Background and a Name
 
