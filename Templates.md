@@ -9,9 +9,9 @@ A template is a JSON object. It's a way of formatting information so that the en
     {
         "fields": [ ],
         "canvasFields": [ ], 
-         "canvasBackground": "#FFFFFF",
-         "canvasWidth": 300,
-         "canvasHeight": 495
+        "canvasBackground": "#FFFFFF",
+        "canvasWidth": 300,
+        "canvasHeight": 495
      };
 
 ## General Informations
