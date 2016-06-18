@@ -82,17 +82,17 @@ Notre carte affiche maintenant le nom de notre Champion ! En le modifiant dans l
 
 ## Une histoire de sélection
 
-Before considering adding some more **editable fields** to our template, let's complete the card. The different boxes which will contain the editable values have no text to describe them. We will add them by adding some **textbox** elements to the _canvasFields_ section. Those elements will not be linked to a variable, and we could have set them on the background image.
+Avant de penser à ajouter d'autres **champs de saisie** à notre template, complétons la carte. Chacun des cadres prévus sur la carte pour accueillir nos valeurs éditables n'a pas de texte de description. Nous allons les insérer en ajoutant des **textbox** au tableau _canvasFields_. Ces éléments ne seront pas reliés à une variable, et on aurait tout aussi bien pu les intégrer à l'image de fond.
 
-But what if we want to make our template accessible to other languages ? We'll just have to change the value of those fields instead of having to edit the image, and get the new _dataurl_ for the background image. So, **textbox** elements it is !
+Mais imaginons que l'on souhaite proposer cette carte dans plusieurs langues. Nous aurons juste à modifier la valeur de ces champs plutôt que d'éditer l'image de fond et devoir récupérer la nouvelle _dataurl_ correspondante. Alors, ajoutons ces **textbox** !
 
       { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 38 },
-	  { "type": "textbox", "text": "MOVEMENT", "left": 386, "top": 126, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
-	  { "type": "textbox", "text": "STRENGTH", "left": 386, "top": 218, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
-	  { "type": "textbox", "text": "AGILITY", "left": 386, "top": 310, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
-	  { "type": "textbox", "text": "ARMOUR", "left": 386, "top": 402, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
-	  { "type": "textbox", "text": "TEAMS", "left": 386, "top": 494, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
-	  { "type": "textbox", "text": "SKILLS", "left": 18, "top": 494, "width": 347, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 }
+	  { "type": "textbox", "text": "MVT", "left": 386, "top": 126, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "FORCE", "left": 386, "top": 218, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "AGILITE", "left": 386, "top": 310, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "ARMURE", "left": 386, "top": 402, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "EQUIPES", "left": 386, "top": 494, "width": 132, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 },
+	  { "type": "textbox", "text": "COMPETENCES", "left": 18, "top": 494, "width": 347, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 22 }
 	],
 
 I've repeated the **$name** field to show you what part of the template I've modified. Don't repeat it. To know where to put those new fields, open up your background image in an image editor, like [Paint.NET](http://www.getpaint.net/index.html), and select the area where you want to put your field. The coordinates of your selection are usually shown on the bottom info bar.
