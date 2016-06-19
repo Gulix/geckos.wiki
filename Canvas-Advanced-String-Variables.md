@@ -31,7 +31,7 @@ Some fields have special values accessible from the **advanced string variables*
 
 A special value is used in the same way as a normal **advanced string variable**, but requires the use of an attribute : 
 
-   "text" : "My Name is $name$ and I'm $age.value$ years old"
+    "text" : "My Name is $name$ and I'm $age.value$ years old"
 
 As you can see, we have added the **value** attribute to the **age** variable by using a dot between the variable & the attribute. The existing attributes are listed below.
 
