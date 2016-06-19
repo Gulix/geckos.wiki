@@ -67,3 +67,5 @@ Each _editable field_ of the card generates a variable, that can be used inside 
 * [[Text variables|Canvas Text Variables]]
 * [[Boolean variables|Canvas Boolean Variables]]
 * [[Data-Url variables|Canvas Dataurl Variables]]
+* [[Advanced variables|Canvas Advanced Variables]]
+* [[JS code variables|Canvas Code Variables]]
