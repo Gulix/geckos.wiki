@@ -57,6 +57,7 @@ Each type of fields then have different properties that define how it is display
 * [[Checkbox|Templates/Checkbox]]
 * [[Image|Templates/Image input]]
 * [[Multiline|Templates/Multiline text input]]
+* [[Rich Text Field|Templates/Rich Text Field]]
 
 ## The Card / Canvas
 
