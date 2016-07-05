@@ -5,5 +5,5 @@ A DataUrl variable is used to stored an external file, with many informations. U
 To use a **Data-Url. Variable**, use the text `$myVariable`, with the name corresponding to the field defined.
 
     "canvasFields": [
-        {"type":"image","left":5, "width":150, "top":40 ,"height":300, "src": "$portray"}*
+        {"type":"image","left":5, "width":150, "top":40 ,"height":300, "src": "$portray"}
     ]
