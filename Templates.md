@@ -59,6 +59,7 @@ Each type of fields then have different properties that define how it is display
 * [[Multiline|Templates/Multiline text input]]
 * [[Rich Text Field|Templates/Rich Text Field]]
 * [[Numeric Input Field|Templates/Numeric Input Field]]
+* [[Color Picker|Templates/Color Picker]]
 
 ## The Card / Canvas
 
