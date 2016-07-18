@@ -36,7 +36,7 @@ Note that this value will not create a color, because of the missing `#` charact
 
 **Geckos** uses the [TinyColor](https://github.com/bgrins/TinyColor) library to manipulate the colors. With the _Advanced String Variable_ of a color field, many functions are available.
 
-As stated above, the classic `$myField$` variable will be replaced by the hexadecimal value of the color, without the `#` character. But some [[Canvas-Advanced-String-Variables#special-values|Special values]] are also available.
+As stated above, the classic `$myField$` variable will be replaced by the hexadecimal value of the color, without the `#` character. But some [Special Values](Canvas-Advanced-String-Variables#special-values) are also available.
 
 ### Simple values
 
