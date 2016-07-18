@@ -40,4 +40,8 @@ As stated above, the classic `$myField$` variable will be replaced by the hexade
 
 ### Simple values
 
+`$myField.text$` returns the hexadecimal value of the color : "FF0000" for red for example.
+
+`$myField.hexa$` returns the hexadecimal code of the color : "#FF0000" for red for example.
+
 ### Consecutive values
