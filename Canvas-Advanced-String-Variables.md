@@ -48,3 +48,7 @@ Rich Text Fields have two special values :
 
 * **text** is the text entered in the field, without the formatting (bold, italic). 
 * **html** is the html version of the text (with attribute `<b>` for bold, `<i>` for italic, `<br>` for linebreaks, ...
+
+### Color Picker Field
+
+Color Picker Fields have several special values. See the [main page](Templates-Color-Picker#special-values) of this type of field.
