@@ -21,9 +21,22 @@ To set a field to the **Dropdown List** type, set the `type` property to `option
 
 Since the resolution of the [Issue #41](https://github.com/Gulix/geckos/issues/41), Images can be added to an option. For this purpose, add the property `image` to an option. The value has to be the URL or Data-URL of an image. You can also use a miniature, who works the same way with the property `miniature`. You can have both an image and a miniature, or only one of them (or none).
 
+    { "name": "characterType", "label": "Type", "type": "options", "default": "leader", "options":
+          [
+            { "option": "leader", "text": "Leader", "image": "data:image/png;base64,iVBORw......==" },
+            { "option": "sidekick", "text": "Sidekick", "miniature": "data:image/png;base64,iVBORw.....==", "image": "data:image/png;base64,iVBORw.....g==" },
+            { "option": "ally", "text": "Ally" },
+            { "option": "follower", "text": "Follower" },
+            { "option": "terror", "text": "Terror" },
+            { "option": "gang", "text": "Gang" }
+          ]
+    },
+
 If _at least_ one option has an image or a miniature, the UI field will be different, displaying the miniature of each option on the right side of the text. If an option has no miniature but an image, this image is used instead. If neither a miniature or an image is set to this option, it displays nothing.
 
 The miniature & image are reduced to fit the control automatically.
+
+You can use specific [Advanced Variables](Canvas-Advanced-String-Variables#dropdown-menu) to access the images of the selected option.
 
 ## Sharing Options
 
