@@ -37,10 +37,12 @@ As you can see, we have added the **value** attribute to the **age** variable by
 
 ### Dropdown Menu
 
-Dropdown Menus have two special values : 
+Dropdown Menus have 4 special values : 
 
 * **text** is the text displayed in the field, that the user selected
 * **value** is the value of the selected option, that can be more of a constant, with less information.
+* **image** is the url / data-url of the `image` property of the selected option, or of the `miniature` property if there is no `image`, or an empty string if there is no `image` and no `miniature`.
+* **miniature** is the url / data-url of the `miniature` property of the selected option, or of the `image` property if there is no `miniature`, or an empty string if there is no `miniature` and no `image`.
 
 ### Rich Text Field
 
