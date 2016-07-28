@@ -17,6 +17,14 @@ To set a field to the **Dropdown List** type, set the `type` property to `option
 
 `option` is the name of the option, which is used to set the `default` value, or to be retrieved through a variable inside the canvas. `text` is the text displayed inside the **Dropdown List**. 
 
+### Images in options
+
+Since the resolution of the [Issue #41](https://github.com/Gulix/geckos/issues/41), Images can be added to an option. For this purpose, add the property `image` to an option. The value has to be the URL or Data-URL of an image. You can also use a miniature, who works the same way with the property `miniature`. You can have both an image and a miniature, or only one of them (or none).
+
+If _at least_ one option has an image or a miniature, the UI field will be different, displaying the miniature of each option on the right side of the text. If an option has no miniature but an image, this image is used instead. If neither a miniature or an image is set to this option, it displays nothing.
+
+The miniature & image are reduced to fit the control automatically.
+
 ## Sharing Options
 
 Sometimes, it might be convenient to share options through multiple fields of a template. For example, if the abilities of a character card are always a dice (d4, d6, d8, d10, d12), and each card has 6 different abilities, each ability could look that way : 
