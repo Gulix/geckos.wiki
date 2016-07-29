@@ -10,9 +10,11 @@ A template is a JSON object. It's a way of formatting information so that the en
         "fields": [ ],
         "canvasFields": [ ], 
         "fonts" : [ ],
+        "sharedOptions": [ ],
         "canvasBackground": "#FFFFFF",
         "canvasWidth": 300,
-        "canvasHeight": 495
+        "canvasHeight": 495,
+        "description": { }
      };
 
 ## General Informations
@@ -26,6 +28,24 @@ The general informations are data that is outside of the two other sections. You
 * **canvasBackground** : defines the background color of the card. Use an hexadecimal color.
 * **canvasWidth** : in pixels, the width of the card
 * **canvasHeight** : in pixels, the height of the card 
+
+## Description
+
+Description of the template is stored in a `description` object. Currently, four items can be set : 
+
+    "description": 
+      { 
+        "description": "Basic template for Pulp Alley", 
+        "title":"Pulp Alley", 
+        "credits": "by Nicolas Ronvel", 
+        "url": "https://github.com/Gulix/geckos/"
+      },
+
+These informations are displayed in the Template part of the UI, when a Template has been loaded.
+
+## Shared Options
+
+This part is described in the [Dropdown Menu page](Templates-Choice-input#sharing-options).
 
 ## Custom Fonts
 
