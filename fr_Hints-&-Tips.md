@@ -8,20 +8,20 @@ Cette section a pour but de vous aider à concevoir l'image générée pour vos 
 
 ### Image de l'utilisateur dans un cadre non-rectangulaire
 
-Sometimes, an image loaded in a card needs to appear in a frame that is not-rectangular. We could create a shape to clip it, but that will be tedious. If a generic image background is used to decorate the card, there's an easier method.
+Parfois, une image chargée pour illustrée une carte se doit d'apparaître dans un cadre non-rectangulaire. Il est possible de créer un objet de type `shape` (forme) pour l'y inclure et ainsi délimiter sa forme, mais c'est assez fastidieux. Si une image de fond générique est utilisée pour décorer la carte, il existe une méthode bien plus simple !
 
-![](https://cloud.githubusercontent.com/assets/9212910/5721234/59e09a2a-9b2f-11e4-8b5e-b23a80ed1d2a.jpg =300x)
+<img src="https://cloud.githubusercontent.com/assets/9212910/5721234/59e09a2a-9b2f-11e4-8b5e-b23a80ed1d2a.jpg" width="300">
 
-If I have an Image background, I set the **canvasFields** section like this :
+Pour définir l'image de fond, j'initialise la section **canvasFields** ainsi :
 
     "canvasFields": [
       { "type": "image", "width": 880, "height":1201, "src": "data:image/png;base64,iVBORw0..." }
     ],
 
-> Note that the DataUrl has been voluntarily truncated.
+> Notez que la DataUrl a été volontairement tronquée.
 
-Let's say I've added a field allowing the user to load an image, with the field's name being **picture**. I can add the picture to the canvas, but it will appear in a rectangle, and be over my top left area.
+Disons que j'ajoute un champ permettant à l'utilisateur de charger une image, le nom de ce champ étant **picture**. Je peux ajouter l'image au canvas à la suite de mon image de fond, mais elle apparaîtra dans un rectangle.
 
-How to correct that ? Well, first, edit your image. Get it in PNG format, and set the area where the image should appear to a transparent color. Save your image, translate it to DataUrl (or static url), and copy it to your template. If you test your template without loading any image, you should see your background color. 
+Comment corriger cela ? Et bien, commençons par éditer notre image de fond. On l'enregistre au format PNG, puis on remplit la zone devant accueillir l'illustration avec une couleur transparente. On sauve l'image, on récupère sa DataUrl (ou une url statique), puis on copie cette valeur dans le template. Si on charge une nouvelle carte sans y ajouter d'illustration, on devrait voir apparaître la couleur de fond du template dans la zone.
 
-Good, now, edit your **canvasField** section by putting your image linked to **picture** before your background image. By getting your custom image underneath, the background image will not be written over ! 
+Bien, maintenant, ajoutons dans la section **canvasField** notre image d'illustration liée au champ **picture**, en la plaçant **avant** notre image de fond. Ainsi, on superposera l'image de fond par-dessus l'illustration, pour obtenir l'effet souhaité !
