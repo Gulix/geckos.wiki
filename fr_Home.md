@@ -1,4 +1,4 @@
-> Certaines pages de ce wiki n'ont pas encore été traduites. Là encore, n'hésitez pas à préciser vos besoins en traduction via une **Issue**.
+> Certaines pages de ce wiki n'ont pas encore été traduites. N'hésitez pas à préciser vos besoins en traduction via une **Issue**.
 
 # Geckos : le wiki
 
@@ -13,12 +13,13 @@ Ce wiki a pour but de vous guider dans l'utilisation de Geckos.
 Vous trouverez dans ce wiki des tutoriels décrivant comment créer des cartes et des templates pour Geckos.
 
 1. [[Créer une carte depuis rien|fr_Tutorial01]] (carte de champion pour Blood Bowl)
+2. [[Jouer avec le SVG et les couleurs|fr_Tutorial02]] (carte Arabesque)
 
 ### Trucs et astuces
 
 Voici une liste de code de _template_ qui couvrent quelques utilisations malignes du logiciel, ainsi que quelques questions / besoins fréquents :
 
-* [[Image de l'utilisateur dans un cadre non-rectangulaire|Hints-&-Tips#image-from-the-user-in-a-non-rectangular-frame]]
+* [[Image de l'utilisateur dans un cadre non-rectangulaire|fr_Hints-&-Tips#image-from-the-user-in-a-non-rectangular-frame]]
 
 ## Templates
 
