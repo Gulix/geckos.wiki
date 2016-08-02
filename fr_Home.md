@@ -1,3 +1,5 @@
+> Certaines pages de ce wiki n'ont pas encore été traduites. Là encore, n'hésitez pas à préciser vos besoins en traduction via une **Issue**.
+
 # Geckos : le wiki
 
 Geckos est un éditeur de cartes, conçu pour créer des cartes de jeux (de figurines, de rôles, de plateaux, ...). J'ai commencé par utiliser Magic Set Editor et créé [plusieurs templates](http://www.github.com/gulix/msetemplates). Mais quelques limitations m'ont amené à réfléchir à mon propre moteur de création.
@@ -25,5 +27,3 @@ Les [Templates](Templates) sont le coeur de geckos. Sans eux, Geckos n'est d'auc
 Ce wiki recense la documentation concernant la création d'un template. Quelles propriétés sont accessibles, comment est construit un fichier, ce qu'on peut ajouter pour améliorer un template.
 
 Si quelque chose manque, n'hésitez pas à créer une "[Issue](http://www.github.com/gulix/geckos/issues/new)" en précisant le label **Wiki**.
-
-Certaines pages de ce wiki n'ont pas encore été traduites. Là encore, n'hésitez pas à préciser vos besoins en traduction via une **Issue**.
