@@ -13,6 +13,7 @@ This wiki will help you use Geckos.
 This wiki will host tutorials describing how to create cards for the Geckos engine.
 
 1. [[Creating a card from scratch|Tutorial01]] (Blood Bowl Star Player card)
+2. [[Playing with SVG & Colors|Tutorial02]] (Arabesque card)
 
 ### Hints & Tips
 
