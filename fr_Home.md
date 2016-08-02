@@ -19,7 +19,7 @@ Vous trouverez dans ce wiki des tutoriels décrivant comment créer des cartes e
 
 Voici une liste de code de _template_ qui couvrent quelques utilisations malignes du logiciel, ainsi que quelques questions / besoins fréquents :
 
-* [[Image de l'utilisateur dans un cadre non-rectangulaire|fr_Hints-&-Tips#image-from-the-user-in-a-non-rectangular-frame]]
+* [[Image de l'utilisateur dans un cadre non-rectangulaire|fr_Hints-&-Tips#image-de-lutilisateur-dans-un-cadre-non-rectangulaire]]
 
 ## Templates
 
