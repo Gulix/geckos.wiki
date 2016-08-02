@@ -10,7 +10,7 @@ Those hints will help you design your card.
 
 Sometimes, an image loaded in a card needs to appear in a frame that is not-rectangular. We could create a shape to clip it, but that will be tedious. If a generic image background is used to decorate the card, there's an easier method.
 
-![](https://cloud.githubusercontent.com/assets/9212910/5721234/59e09a2a-9b2f-11e4-8b5e-b23a80ed1d2a.jpg=300x)
+![](https://cloud.githubusercontent.com/assets/9212910/5721234/59e09a2a-9b2f-11e4-8b5e-b23a80ed1d2a.jpg=300px)
 
 If I have an Image background, I set the **canvasFields** section like this :
 
