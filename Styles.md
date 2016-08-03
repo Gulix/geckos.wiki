@@ -77,4 +77,57 @@ Each _editable field_ of the card generates a variable, that can be used inside 
 
 ## Inheriting styles
 
-To-Be-Done
+Sometimes, a Style is just a slight derivation from another one. For example, you could have an english style, and a french one, with just labels being modified. It would be a shame to repeat large amount of code to describe those two styles. Here comes the **Inheritance**.
+
+You first need to define a classic style, which we'll call the _Parent_. Then create another style by `copying / pasting` the first one. Finally, for this first steps, modify the general informations : 
+
+    "styles" : [
+      {
+        "canvasBackground": "#CCCCCC",
+        "canvasWidth": 700,
+        "canvasHeight": 495,
+        "key": "parentStyle",
+        "name": "Parent Style",
+        "description": "It's the Parent Style !",
+        "fields": [ ],
+        "canvasFields": [ ]
+      },
+      {
+        "canvasBackground": "#CCCCCC",
+        "canvasWidth": 700,
+        "canvasHeight": 495,
+        "key": "childStyle",
+        "name": "Child Style",
+        "description": "It's the Child Style !",
+        "fields": [ ],
+        "canvasFields": [ ], 
+        "basedOn": "parentStyle"
+      }
+    ]
+
+You could see that a **basedOn** property has been added. That's the key of the inheritance ! Enter the key of the Parent Style in this property, and the inheritance is set. Now, you only need to describe in your template what is changing. If the **canvasXXX** properties stay the same, well, remove them from the child : 
+
+    "styles" : [
+      {
+        "canvasBackground": "#CCCCCC",
+        "canvasWidth": 700,
+        "canvasHeight": 495,
+        "key": "parentStyle",
+        "name": "Parent Style",
+        "description": "It's the Parent Style !",
+        "fields": [ ],
+        "canvasFields": [ ]
+      },
+      {
+        "key": "childStyle",
+        "name": "Child Style",
+        "description": "It's the Child Style !",
+        "fields": [ ],
+        "canvasFields": [ ], 
+        "basedOn": "parentStyle"
+      }
+    ]
+
+### Editable fields and Inheritance
+
+### Canvas fields and Inheritance
