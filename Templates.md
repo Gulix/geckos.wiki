@@ -45,4 +45,4 @@ The **Styles** part of a template stores the elements that will generate the ima
 
 Each template can include numerous styles (for different languages, with different design but same data, ...), and that's why the **Styles** of a template is an array of Styles.
 
-See the [Styles](Styles) section for a more complete description of a Style.
+See the [[Styles]] section for a more complete description of a Style.
