@@ -130,4 +130,59 @@ You could see that a **basedOn** property has been added. That's the key of the 
 
 ### Editable fields and Inheritance
 
+If the editable fields of your child style are exactly the same as the parent's ones, then, don't even declare the **fields** array.
+
+If there is a modification, here's how to procede for each field : 
+
+* The field remains exactly the same (`field01` in example code)
+  * Don't put that field in the child fields
+* Some properties of the field are modified (`field02` in example code)
+  * Add a new field with the same `name`, and then only write the modified properties.
+* This field was not on the parent style (`field03` in example code)
+  * Add it to the fields
+
+Parent's fields : 
+
+    "fields": [
+        { "name": "field01", "label": "Name :", "default": "Default name", "isNameField": true },
+        { "name": "field02", "label": "Class :", "default": "Default class", "isNameField": false }
+    ]
+
+Child's fields : 
+
+    "fields": [
+        { "name": "field02", "label": "Current Class :" }
+        { "name": "field03", "label": "Level :", "default": "Default level" }
+    ]
+
+Any property of a field can be modified in a child field : `sharedOptions`, `options`, `default`, ... Feel free to have a look at existing templates to discover how inheritance works.
+
 ### Canvas fields and Inheritance
+
+If the canvas fields of your child style are exactly the same as the parent's ones, then, don't even declare the **canvasFields** array.
+
+If there is a modification, here's how to procede for each canvasField : 
+
+* The canvasField remains exactly the same ?
+  * Don't put that canvasField in the child canvasFields
+* Some properties of the field are modified ?
+  * Add an `id` property to the parent canvasField, with a unique string describing it.
+  * Add a new field with the same `id` property in the child canvasField, and then only write the modified properties.
+* This canvasField was not on the parent style ?
+  * Add it to the canvasFields
+
+Parent's canvasFields : 
+
+    "fields": [
+        { "type": "textbox", "text": "$name", "left": 91, "top": 11, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 38 },
+        { "id": "class", "type": "textbox", "text": "$class", "left": 91, "top": 60, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontWeight": 700, "fontSize": 38 }
+    ]
+
+Child's fields : 
+
+    "fields": [
+        { "id": "class", "text": "$class$ - Lvl.$level$" },
+        { "type": "textbox", "text": "Current class", "left": 91, "top": 90, "width": 351, "textAlign": "center", "fill": "#FFD800", "fontFamily": "Arial", "fontSize": 14 }
+    ]
+
+Any property of a canvasField can be modified in a child canvasField : `text`, `left`, `top`, `fontFamily`, ... Feel free to have a look at existing templates to discover how inheritance works.
