@@ -2,6 +2,8 @@
 
 > It could also be that something is not working good in the software. Remember that it's still in an alpha version. Create a [new Issue](https://github.com/Gulix/geckos/issues/new) and describe your problem, with the name & verison of your browser, the content of your Javascript console (if you know how to get it), and the code of your template.
 
+> **Out of date** - Since the release of the beta version of Geckos, some elements of this tutorial are now obsolete. A new version is on its way.
+
 # Tutorial - A simple template from scratch
 
 Welcome to this first tutorial for Geckos, which will explain, step by step, how to create a simple template. The card that we'll create through this process is a card for the Blood Bowl Starplayers. You can then have your own Star Players cards, or have the classic ones with your minis photos on it.
