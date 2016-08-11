@@ -1,1 +1,1 @@
-This page has been [[http://www.gulix.fr/geckos/wiki/doku.php?id=en:start|transferred]]
+This page has been [transferred](http://www.gulix.fr/geckos/wiki/doku.php?id=en:start)
